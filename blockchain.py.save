@@ -1,0 +1,104 @@
+nano app.pyimport hashlib 
+import json import 
+datetime nano 
+requirements.txt class 
+Blockchain: nano 
+static/css/style.css def 
+__init__(self): nano 
+static/js/main.js 
+self.chain = [] nano 
+templates/index.html 
+self.pending_transactions 
+= [] nano 
+templates/games/memory_game.html 
+self.create_block(previous_hash="0") 
+nano 
+templates/games/games_menu.html 
+nano 
+templates/leaderboard.html 
+def create_block(self, 
+previous_hash=None):
+
+# 4. Install & Run
+pip install -r requirements.txt
+python app.py
+
+# 5. Test
+# Open: http://localhost:5000        if previous_hash is None:
+            previous_hash = self.hash(self.chain[-1]) if self.chain else "0"
+        
+        block = {
+            'index': len(self.chain) + 1,
+            'timestamp': str(datetime.datetime.now()),
+            'transactions': self.pending_transactions,
+            'previous_hash': previous_hash,
+        }
+        block['hash'] = self.hash(block)
+        self.chain.append(block)
+        self.pending_transactions = []
+        return block
+    
+    def add_transaction(self, sender, recipient, amount):
+        transaction = {
+            'sender': sender,
+            'recipient': recipient,
+            'amount': amount,
+            'timestamp': str(datetime.datetime.now())
+        }
+        self.pending_transactions.append(transaction)
+        return transaction
+    
+    def hash(self, block):
+        block_string = json.dumps(block, sort_keys=True)
+        return hashlib.sha256(block_string.encode()).hexdigest()
+    
+    def get_balance(self, user):
+        balance = 0
+        for block in self.chain:
+            for transaction in block['transactions']:
+                if transaction['recipient'] == user:
+                    balance += transaction['amount']
+                if transaction['sender'] == user:
+                    balance -= transaction['amount']
+        return balance
+
+# Change port in app.py, last line:
+app.run(debug=True, host='0.0.0.0', port=5001)
+# Change port in app.py, last line:
+app.run(debug=True, host='0.0.0.# 1. Setup
+mkdir ritual_kid_mobile && cd ritual_kid_mobile
+mkdir -p static/{css,js,images,videos} templates/games database
+
+# 2. Save images (manual)
+# - ritual_logo.png → static/images/
+# - ritual_kids_scene.png → static/images/
+# - ritual_kids_intro.mp4 → static/videos/
+
+# 3. Create files (copy code from above)
+nano blockchain.py
+nano app.py
+nano requirements.txt
+nano static/css/style.css
+nano static/js/main.js
+nano templates/index.html
+nano templates/games/memory_game.html
+nano templates/games/games_menu.html
+nano templates/leaderboard.html
+
+# 4. Install & Run
+pip install -r requirements.txt
+python app.py
+
+# 5. Test
+# Open: http://localhost:5001
+
+# Install requirements
+pip3 install -r requirements.txt
+
+# Run the app
+python3 app.py
+
+clear
+# First, install requirements
+pip3 install -r requirements.txt
+

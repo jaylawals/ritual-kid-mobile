@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ritual Kids - Magical Blockchain Learning</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <style>
+      body {
+        background: linear-gradient(
+          135deg,
+          #0a1a0a 0%,
+          #0a0a0a 50%,
+          #1a0a1a 100%
+        );
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .mystical-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--ritual-green);
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: float 8s ease-in-out infinite;
+        box-shadow: 0 0 10px var(--ritual-green);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+        }
+        25% {
+          transform: translateY(-30px) translateX(10px);
+        }
+        50% {
+          transform: translateY(-60px) translateX(-10px);
+        }
+        75% {
+          transform: translateY(-30px) translateX(5px);
+        }
+      }
+
+      .logo-container {
+        position: relative;
+      }
+
+      .logo {
+        height: 60px;
+        width: 60px;
+        filter: drop-shadow(0 0 20px var(--ritual-green));
+        animation: logoGlow 3s ease-in-out infinite;
+        object-fit: contain;
+        background: rgba(0, 255, 65, 0.1);
+        padding: 5px;
+        border-radius: 10px;
+      }
+
+      @keyframes logoGlow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 20px var(--ritual-green));
+        }
+        50% {
+          filter: drop-shadow(0 0 30px var(--ritual-green)) brightness(1.2);
+        }
+      }
+
+      .hero {
+        background:
+          linear-gradient(180deg, rgba(0, 255, 65, 0.05) 0%, transparent 100%),
+          url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 10 L60 40 L90 40 L65 60 L75 90 L50 70 L25 90 L35 60 L10 40 L40 40 Z' fill='%2300ff41' opacity='0.03'/%3E%3C/svg%3E");
+        position: relative;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(0, 255, 65, 0.1) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .character-showcase {
+        max-width: 900px;
+        margin: 3rem auto;
+        padding: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow:
+          0 20px 60px rgba(0, 255, 65, 0.3),
+          inset 0 0 50px rgba(0, 255, 65, 0.05);
+        border: 3px solid var(--ritual-green);
+        position: relative;
+      }
+
+      .character-showcase img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: brightness(1.05);
+      }
+
+      .character-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .character-overlay h2 {
+        color: var(--ritual-green);
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+      }
+
+      .game-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .game-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 255, 65, 0.1) 0%,
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .game-card:hover::before {
+        opacity: 1;
+        animation: rotate 10s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .mystical-glow {
+        position: relative;
+        display: inline-block;
+      }
+
+      .mystical-glow::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 255, 65, 0.3) 0%,
+          transparent 70%
+        );
+        transform: translate(-50%, -50%);
+        animation: pulse 2s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .btn-ritual {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          var(--ritual-green),
+          var(--ritual-dark-green)
+        );
+        border: none;
+        padding: 1rem 3rem;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--ritual-black);
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        box-shadow:
+          0 5px 25px rgba(0, 255, 65, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+
+      .btn-ritual::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.5s ease;
+      }
+
+      .btn-ritual:hover::before {
+        left: 100%;
+      }
+
+      .btn-ritual:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          0 8px 35px rgba(0, 255, 65, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+
+      .feature-item {
+        background: rgba(26, 26, 26, 0.6);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 2px solid rgba(0, 255, 65, 0.3);
+        text-align: center;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      .feature-item:hover {
+        border-color: var(--ritual-green);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 255, 65, 0.3);
+      }
+
+      .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 0 10px var(--ritual-green));
+      }
+
+      .knot-pattern {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.03;
+        background-image: url("{{ url_for('static', filename='images/ritual_logo.png') }}");
+        background-size: 200px;
+        background-repeat: repeat;
+        animation: knotScroll 60s linear infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      @keyframes knotScroll {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: 200px 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="knot-pattern"></div>
+    <div class="mystical-bg" id="particles"></div>
+
+    <header>
+      <div class="header-content">
+        <div class="logo-container">
+          <img
+            src="{{ url_for('static', filename='images/ritual_logo.png') }}"
+            alt="Ritual Eternal Knot"
+            class="logo"
+            onerror="this.style.display = 'none'"
+          />
+          <h1 class="site-title">RITUAL KIDS</h1>
+        </div>
+        <nav>
+          <ul class="nav-menu">
+            <li><a href="#home">🏠 Home</a></li>
+            <li><a href="#games">🎮 Games</a></li>
+            <li><a href="#features">✨ Features</a></li>
+            <li><a href="/leaderboard">🏆 Leaderboard</a></li>
+          </ul>
+        </nav>
+        <div class="user-info">
+          <button class="btn btn-secondary" onclick="showLogin()">Login</button>
+          <button class="btn btn-primary" onclick="showRegister()">
+            Join Now
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="position: relative; z-index: 1">
+      <section id="home" class="hero">
+        <div class="mystical-glow" style="text-align: center">
+          <h1
+            style="
+              font-size: 4rem;
+              margin-bottom: 1rem;
+              background: linear-gradient(135deg, var(--ritual-green), #00ff88);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+            "
+          >
+            Welcome to the Mystical Forest
+          </h1>
+        </div>
+        <p
+          style="
+            text-align: center;
+            font-size: 1.4rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+          "
+        >
+          Where Learning Meets Magic on the Blockchain
+        </p>
+      </section>
+
+      <section class="character-showcase">
+        <img
+          src="{{ url_for('static', filename='images/ritual_kids_scene.png') }}"
+          alt="Ritual Kids in Magical Forest"
+        />
+        <div class="character-overlay">
+          <h2>Join Our Mystical Adventure!</h2>
+          <p style="color: var(--text-gray); font-size: 1.1rem">
+            Learn, play, and earn magical Ritual Coins
+          </p>
+        </div>
+      </section>
+
+      <section style="margin: 4rem 0; text-align: center">
+        <h2
+          style="
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--ritual-green);
+            text-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+          "
+        >
+          🎬 Discover the Magic
+        </h2>
+        <div class="video-container">
+          <video controls autoplay muted loop>
+            <source
+              src="{{ url_for('static', filename='videos/ritual_kids_intro.mp4') }}"
+              type="video/mp4"
+            />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </section>
+
+      <section id="features" style="margin-top: 4rem">
+        <h2
+          style="
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--ritual-green);
+          "
+        >
+          ✨ Magical Features
+        </h2>
+
+        <div class="feature-grid">
+          <div class="feature-item">
+            <div class="feature-icon">🎮</div>
+            <h3 style="color: var(--ritual-green); margin-bottom: 1rem">
+              Fun Games
+            </h3>
+            <p style="color: var(--text-gray)">
+              Educational games that make learning an adventure
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">🔗</div>
+            <h3 style="color: var(--ritual-green); margin-bottom: 1rem">
+              Blockchain Power
+            </h3>
+            <p style="color: var(--text-gray)">
+              All achievements secured on the blockchain
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">🪙</div>
+            <h3 style="color: var(--ritual-green); margin-bottom: 1rem">
+              Earn Rewards
+            </h3>
+            <p style="color: var(--text-gray)">
+              Collect Ritual Coins for every achievement
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">🏆</div>
+            <h3 style="color: var(--ritual-green); margin-bottom: 1rem">
+              Compete
+            </h3>
+            <p style="color: var(--text-gray)">
+              Climb the leaderboard and become a legend
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" style="margin-top: 5rem">
+        <h2
+          style="
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--ritual-green);
+          "
+        >
+          🎯 Choose Your Adventure
+        </h2>
+
+        <div class="games-grid">
+          <div
+            class="game-card"
+            onclick="showRegister()"
+            style="cursor: pointer"
+          >
+            <div class="game-icon">🧠</div>
+            <h3>Memory Master</h3>
+            <p>Match mystical symbols and sharpen your mind</p>
+            <div class="reward-badge">⭐ Earn 10-20 Coins</div>
+            <p
+              style="
+                margin-top: 1rem;
+                font-size: 0.9rem;
+                color: var(--ritual-green);
+                font-weight: bold;
+              "
+            >
+              👉 Click to Join & Play!
+            </p>
+          </div>
+
+          <div
+            class="game-card"
+            onclick="showRegister()"
+            style="cursor: pointer"
+          >
+            <div class="game-icon">🎯</div>
+            <h3>Wisdom Quest</h3>
+            <p>Answer ancient riddles and prove your knowledge</p>
+            <div class="reward-badge">⭐ Earn 15-25 Coins</div>
+            <p
+              style="
+                margin-top: 1rem;
+                font-size: 0.9rem;
+                color: var(--text-gray);
+              "
+            >
+              Coming Soon!
+            </p>
+          </div>
+
+          <div
+            class="game-card"
+            onclick="showRegister()"
+            style="cursor: pointer"
+          >
+            <div class="game-icon">🧩</div>
+            <h3>Knot Puzzle</h3>
+            <p>Solve the eternal knot and unlock secrets</p>
+            <div class="reward-badge">⭐ Earn 20-30 Coins</div>
+            <p
+              style="
+                margin-top: 1rem;
+                font-size: 0.9rem;
+                color: var(--text-gray);
+              "
+            >
+              Coming Soon!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        style="
+          text-align: center;
+          margin: 5rem 0;
+          padding: 4rem 2rem;
+          background: linear-gradient(
+            135deg,
+            rgba(0, 255, 65, 0.1),
+            rgba(0, 255, 65, 0.05)
+          );
+          border-radius: 20px;
+          border: 2px solid rgba(0, 255, 65, 0.3);
+        "
+      >
+        <h2
+          style="
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--ritual-green);
+          "
+        >
+          Ready to Begin Your Journey?
+        </h2>
+        <p
+          style="
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+          "
+        >
+          Join thousands of kids learning through play
+        </p>
+        <button class="btn-ritual" onclick="showRegister()">
+          🌟 Start Your Adventure Now
+        </button>
+      </section>
+    </main>
+
+    <div
+      id="loginModal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(10px);
+        z-index: 3000;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div class="form-container">
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--ritual-green);
+          "
+        >
+          🔐 Enter the Forest
+        </h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Username</label>
+            <input
+              type="text"
+              id="loginUsername"
+              required
+              placeholder="Enter your username"
+            />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              placeholder="Enter your password"
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            style="width: 100%; margin-bottom: 1rem"
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            style="width: 100%"
+            onclick="hideLogin()"
+          >
+            Cancel
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="registerModal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(10px);
+        z-index: 3000;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div class="form-container">
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--ritual-green);
+          "
+        >
+          ✨ Join the Adventure
+        </h2>
+        <form id="registerForm">
+          <div class="form-group">
+            <label>Choose a Username</label>
+            <input
+              type="text"
+              id="registerUsername"
+              required
+              placeholder="Your magical name"
+            />
+          </div>
+          <div class="form-group">
+            <label>Create a Password</label>
+            <input
+              type="password"
+              id="registerPassword"
+              required
+              placeholder="Your secret code"
+            />
+          </div>
+          <p
+            style="
+              text-align: center;
+              color: var(--text-gray);
+              margin-bottom: 1rem;
+              font-size: 0.9rem;
+            "
+          >
+            You'll start with 100 free Ritual Coins! 🪙
+          </p>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            style="width: 100%; margin-bottom: 1rem"
+          >
+            Create Account
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            style="width: 100%"
+            onclick="hideRegister()"
+          >
+            Cancel
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+      const particlesContainer = document.getElementById("particles");
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement("div");
+        particle.className = "particle";
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.top = Math.random() * 100 + "%";
+        particle.style.animationDelay = Math.random() * 8 + "s";
+        particle.style.animationDuration = Math.random() * 4 + 6 + "s";
+        particlesContainer.appendChild(particle);
+      }
+    </script>
+  </body>
+</html>

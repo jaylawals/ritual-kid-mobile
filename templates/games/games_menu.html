@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Games - Ritual Kids</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <div class="logo-container">
+          <img
+            src="{{ url_for('static', filename='images/ritual_logo.png') }}"
+            alt="Ritual Logo"
+            class="logo"
+            onerror="this.style.display = 'none'"
+          />
+          <h1 class="site-title">RITUAL KIDS</h1>
+        </div>
+        <nav>
+          <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/leaderboard">Leaderboard</a></li>
+          </ul>
+        </nav>
+        <div class="user-info">
+          <div class="coin-display">
+            <span class="coin-icon">🪙</span>
+            <span id="userBalance">0</span>
+          </div>
+          <a href="/logout" class="btn btn-secondary">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1
+        style="
+          text-align: center;
+          font-size: 3rem;
+          margin: 2rem 0;
+          color: var(--ritual-green);
+        "
+      >
+        🎮 Choose Your Game
+      </h1>
+
+      <div class="games-grid">
+        <a href="/games/memory" style="text-decoration: none">
+          <div class="game-card">
+            <div class="game-icon">🧠</div>
+            <h3>Memory Master</h3>
+            <p>Match the mystical symbols!</p>
+            <div class="reward-badge">⭐ 10-20 Coins</div>
+            <p
+              style="
+                margin-top: 1rem;
+                font-size: 0.9rem;
+                color: var(--ritual-green);
+                font-weight: bold;
+              "
+            >
+              👉 Click to Play!
+            </p>
+          </div>
+        </a>
+
+        <div class="game-card" style="opacity: 0.5">
+          <div class="game-icon">🎯</div>
+          <h3>Wisdom Quest</h3>
+          <p>Answer ancient riddles</p>
+          <div class="reward-badge">⭐ 15-25 Coins</div>
+          <p
+            style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-gray)"
+          >
+            Coming Soon!
+          </p>
+        </div>
+
+        <div class="game-card" style="opacity: 0.5">
+          <div class="game-icon">🧩</div>
+          <h3>Knot Puzzle</h3>
+          <p>Solve the eternal knot</p>
+          <div class="reward-badge">⭐ 20-30 Coins</div>
+          <p
+            style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-gray)"
+          >
+            Coming Soon!
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      async function updateBalance() {
+        try {
+          const response = await fetch("/api/get_balance");
+          const data = await response.json();
+
+          const balanceElement = document.getElementById("userBalance");
+          if (balanceElement) {
+            balanceElement.textContent = data.balance;
+          }
+        } catch (error) {
+          console.error("Error fetching balance:", error);
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", function () {
+        updateBalance();
+      });
+    </script>
+  </body>
+</html>
